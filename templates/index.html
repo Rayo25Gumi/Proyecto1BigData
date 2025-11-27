@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Información para países</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #4A90E2;
+            flex-direction: column;
+            font-family: 'Nunito', Arial, sans-serif;
+            letter-spacing: 0;
+        }
+        
+        h1{
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-weight: bolder;
+            width: 60%;
+            display: flex;
+            justify-content: center;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #2C3E50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #1A252F;
+        }
+
+        .result {
+            display: flex;
+            flex-wrap: wrap;
+    margin-top: 20px;
+    padding: 20px;
+    width: 300px;
+    background-color: white; 
+    color: #2C3E50; 
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    min-width: 70%;
+    gap: 8px;
+}
+    </style>
+</head>
+<body>
+        <h1 >Buscador de Información para países</h1>
+    <form method="POST">
+        <label for="pais">Elige Un país</label>
+        <select id="pais" name="pais">
+        {% for pais in paises %}
+            <option value="{{ pais }}">{{ pais }}</option>
+        {% endfor %}
+        </select>
+        <button type="submit">Enviar</button>
+    </form>
+
+        {% if result %}
+        <div class="result">
+            <a style="font-weight: bolder;">Resultado:</a>
+            {% for key, value in result.items() %}
+                <a style="font-weight: bolder;">{{ key }}:</a> {{ value }} 
+            {% endfor %}
+        </div> 
+
+    {% elif error %}
+        <div class="result">
+            {{ error }}
+        </div>
+    {% endif %}
+    
+</body>
+</html>
